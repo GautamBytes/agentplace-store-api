@@ -82,8 +82,12 @@ Follow [the integration guide](docs/luna-setup.md). The API must have an HTTPS a
 that Agentplace can reach. Keep its token in Agentplace's server-side environment,
 never in a browser bundle, prompt, chat message, or repository.
 
-**Assessment status:** API checks are recorded in `evidence/`. Luna setup and conversation
-tests are not completed yet. `evidence/luna-results.md` records that boundary explicitly.
+**Assessment status:** 44 API tests, 11 deployed HTTPS checks, and 12 recorded preview
+conversation cases pass. The runtime model is verified as `openai.gpt-6-luna`.
+The temporary stock-only credential was restored after the refusal test.
+The earlier gateway incident and successful retry remain recorded.
+Public sharing and published-agent smoke checks are pending approval.
+See [the conversation results](evidence/luna-results.md).
 
 ## Design and limits
 
@@ -126,4 +130,5 @@ for persistent SQLite data. Verify the deployment entrypoint locally with:
 uv run python scripts/verify.py --entrypoint app:app --output evidence/entrypoint-results.json
 ```
 
-Remote deployment and Luna conversation verification are pending.
+Remote API deployment is verified in `evidence/deployed-http-results.json`.
+Preview conversation verification is complete as described above; publication is pending approval.

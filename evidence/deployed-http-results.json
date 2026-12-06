@@ -1,0 +1,147 @@
+{
+  "recorded_at": "2026-12-06T15:23:17.423810+00:00",
+  "environment": "Vercel Preview",
+  "url": "https://agentplace-store-cl6o9awrx-manchandanigautam-gmailcoms-projects.vercel.app",
+  "source_commit": "1c606d6",
+  "passed": true,
+  "cases": [
+    {
+      "case": "health",
+      "path": "/healthz",
+      "status": 200,
+      "expected_status": 200,
+      "response": {
+        "status": "ok"
+      },
+      "passed": true
+    },
+    {
+      "case": "in_stock",
+      "path": "/v1/products/p_001/stock",
+      "status": 200,
+      "expected_status": 200,
+      "response": {
+        "product_id": "p_001",
+        "name": "Canvas tote",
+        "stock": 12,
+        "available": true
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_stock",
+      "path": "/v1/products/p_002/stock",
+      "status": 200,
+      "expected_status": 200,
+      "response": {
+        "product_id": "p_002",
+        "name": "Steel bottle",
+        "stock": 0,
+        "available": false
+      },
+      "passed": true
+    },
+    {
+      "case": "owned_order",
+      "path": "/v1/orders/o_003/status",
+      "status": 200,
+      "expected_status": 200,
+      "response": {
+        "order_id": "o_003",
+        "status": "shipped"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_product",
+      "path": "/v1/products/p_999/stock",
+      "status": 404,
+      "expected_status": 404,
+      "response": {
+        "error": {
+          "code": "product_not_found",
+          "message": "Product not found."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_order",
+      "path": "/v1/orders/o_999/status",
+      "status": 404,
+      "expected_status": 404,
+      "response": {
+        "error": {
+          "code": "order_not_found",
+          "message": "Order not found."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_id",
+      "path": "/v1/products/invalid/stock",
+      "status": 422,
+      "expected_status": 422,
+      "response": {
+        "error": {
+          "code": "invalid_id",
+          "message": "Use p_ or o_ followed by exactly three digits."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_auth",
+      "path": "/v1/products/p_001/stock",
+      "status": 401,
+      "expected_status": 401,
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "A valid Bearer token is required."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_auth",
+      "path": "/v1/products/p_001/stock",
+      "status": 401,
+      "expected_status": 401,
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "A valid Bearer token is required."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "refused_scope",
+      "path": "/v1/orders/o_001/status",
+      "status": 403,
+      "expected_status": 403,
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "This credential cannot read orders."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "other_customer",
+      "path": "/v1/orders/o_006/status",
+      "status": 404,
+      "expected_status": 404,
+      "response": {
+        "error": {
+          "code": "order_not_found",
+          "message": "Order not found."
+        }
+      },
+      "passed": true
+    }
+  ]
+}

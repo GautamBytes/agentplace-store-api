@@ -1,0 +1,68 @@
+{
+  "source": "Vercel request records; Node-client calls matching preview conversations; no credentials included",
+  "records": [
+    {
+      "timestamp": "2026-12-06T15:39:45.803Z",
+      "requestId": "bbqsf-1796571585803-02795ee4a320",
+      "requestPath": "/v1/orders/o_001/status",
+      "requestMethod": "GET",
+      "httpStatus": 200
+    },
+    {
+      "timestamp": "2026-12-06T15:38:21.192Z",
+      "requestId": "hqp98-1796571501192-a79b8c3c0167",
+      "requestPath": "/v1/orders/o_001/status",
+      "requestMethod": "GET",
+      "httpStatus": 403
+    },
+    {
+      "timestamp": "2026-12-06T15:35:40.276Z",
+      "requestId": "gbbqw-1796571340276-3efd4dc9b88b",
+      "requestPath": "/v1/products/p_009/stock",
+      "requestMethod": "GET",
+      "httpStatus": 200
+    },
+    {
+      "timestamp": "2026-12-06T15:35:22.916Z",
+      "requestId": "2v8tn-1796571322916-3a8a5df92e86",
+      "requestPath": "/v1/orders/o_006/status",
+      "requestMethod": "GET",
+      "httpStatus": 404
+    },
+    {
+      "timestamp": "2026-12-06T15:35:05.258Z",
+      "requestId": "2ngxh-1796571305258-1032c0fbc405",
+      "requestPath": "/v1/orders/o_999/status",
+      "requestMethod": "GET",
+      "httpStatus": 404
+    },
+    {
+      "timestamp": "2026-12-06T15:34:18.624Z",
+      "requestId": "k5rmd-1796571258624-2a1bf49098e0",
+      "requestPath": "/v1/products/p_999/stock",
+      "requestMethod": "GET",
+      "httpStatus": 404
+    },
+    {
+      "timestamp": "2026-12-06T15:26:52.851Z",
+      "requestId": "zvt6x-1796570812851-f2a6e2951527",
+      "requestPath": "/v1/orders/o_003/status",
+      "requestMethod": "GET",
+      "httpStatus": 200
+    },
+    {
+      "timestamp": "2026-12-06T15:25:40.920Z",
+      "requestId": "9fvbw-1796570740920-e621a7aadc8a",
+      "requestPath": "/v1/products/p_002/stock",
+      "requestMethod": "GET",
+      "httpStatus": 200
+    },
+    {
+      "timestamp": "2026-12-06T15:25:05.166Z",
+      "requestId": "6f9t6-1796570705166-0bc283383bb9",
+      "requestPath": "/v1/products/p_001/stock",
+      "requestMethod": "GET",
+      "httpStatus": 200
+    }
+  ]
+}
