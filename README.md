@@ -113,3 +113,17 @@ docker run --rm -p 127.0.0.1:8000:8000 \
 The image runs as an unprivileged user. The Linux ARM64 container passed 10 real HTTP checks
 under Python 3.12 with UID 1000. See `evidence/container-results.json`. Regenerate locked production requirements with
 `uv export --frozen --no-dev --no-hashes --no-emit-project -o requirements.txt`.
+
+## Vercel preview
+
+`app.py` exports the same FastAPI application for Vercel's Python runtime. Configure both
+secret token variables and set `STORE_DATABASE=/tmp/store.sqlite3` in the preview environment.
+The database contains synthetic read-only fixtures and is recreated on a fresh runtime.
+It is not persistent customer storage. The Docker or normal-server setup remains the option
+for persistent SQLite data. Verify the deployment entrypoint locally with:
+
+```sh
+uv run python scripts/verify.py --entrypoint app:app --output evidence/entrypoint-results.json
+```
+
+Remote deployment and Luna conversation verification are pending.

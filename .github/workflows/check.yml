@@ -17,6 +17,7 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest -q --junitxml=evidence/pytest.xml
       - run: uv run python scripts/verify.py
+      - run: uv run python scripts/verify.py --entrypoint app:app --output evidence/entrypoint-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

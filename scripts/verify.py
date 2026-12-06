@@ -30,6 +30,11 @@ def request(base, path, token=None, method="GET"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "evidence/http-results.json")
+    parser.add_argument(
+        "--entrypoint",
+        choices=["store.api:create_app", "app:app"],
+        default="store.api:create_app",
+    )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="agentplace-verify-") as temp:
         token, stock_token = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -49,8 +54,8 @@ def main():
                     sys.executable,
                     "-m",
                     "uvicorn",
-                    "store.api:create_app",
-                    "--factory",
+                    args.entrypoint,
+                    *(["--factory"] if args.entrypoint == "store.api:create_app" else []),
                     "--host",
                     "127.0.0.1",
                     "--port",
@@ -157,6 +162,7 @@ def main():
                 report = {
                     "recorded_at": datetime.now(UTC).isoformat(),
                     "surface": "real Uvicorn HTTP server on loopback, temporary SQLite database",
+                    "entrypoint": args.entrypoint,
                     "agent_testing": "Not covered by this HTTP check. See separate Luna evidence.",
                     "passed": all(r["passed"] for r in results),
                     "cases": results,
