@@ -1,8 +1,8 @@
 # Connect the API to Luna
 
-The private preview is configured, and 12 conversation cases pass. Publication and public
-smoke checks are pending approval. This guide explains how to reproduce the integration;
-recorded outcomes are in `evidence/luna-results.md`.
+The preview and published agent are configured. Twelve preview cases and four published
+smoke checks pass. This guide explains how to reproduce the integration; recorded outcomes
+are in `evidence/luna-results.md`.
 
 1. Run the API behind HTTPS. Verify `/healthz` and both authenticated operations remotely.
 2. Sign in at [Agentplace](https://agentplace.io/admin/dashboard).
