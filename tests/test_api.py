@@ -170,3 +170,25 @@ def test_openapi_describes_two_authenticated_operations(client):
 def test_invalid_credential_configuration(token):
     with pytest.raises(ValueError):
         Settings(Path("unused.sqlite3"), token, STOCK)
+
+
+@pytest.mark.parametrize(
+    "path,statuses",
+    [
+        ("/v1/products/{product_id}/stock", ["401", "404", "422", "503"]),
+        ("/v1/orders/{order_id}/status", ["401", "403", "404", "422", "503"]),
+    ],
+)
+def test_openapi_describes_error_bodies(client, path, statuses):
+    document = client.get("/openapi.json").json()
+    schemas = document["components"]["schemas"]
+    for status in statuses:
+        body = document["paths"][path]["get"]["responses"][status]["content"]
+        response = body["application/json"]["schema"]
+        response_schema = schemas[response["$ref"].rsplit("/", 1)[1]]
+        assert "error" in response_schema["required"]
+        detail = response_schema["properties"]["error"]
+        error_schema = schemas[detail["$ref"].rsplit("/", 1)[1]]
+        assert {"code", "message"} <= set(error_schema["required"])
+        assert error_schema["properties"]["code"]["type"] == "string"
+        assert error_schema["properties"]["message"]["type"] == "string"

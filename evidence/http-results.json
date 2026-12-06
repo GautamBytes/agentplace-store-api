@@ -1,6 +1,7 @@
 {
-  "recorded_at": "2026-12-06T14:50:33.330277+00:00",
+  "recorded_at": "2026-12-06T15:20:09.117181+00:00",
   "surface": "real Uvicorn HTTP server on loopback, temporary SQLite database",
+  "entrypoint": "store.api:create_app",
   "agent_testing": "Not covered by this HTTP check. See separate Luna evidence.",
   "passed": true,
   "cases": [
@@ -81,7 +82,7 @@
       "response": {
         "error": {
           "code": "invalid_id",
-          "message": "Use p_ followed by three digits for products, or o_ and three digits for orders."
+          "message": "Use p_ or o_ followed by exactly three digits."
         }
       },
       "passed": true

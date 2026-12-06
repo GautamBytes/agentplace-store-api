@@ -56,6 +56,18 @@ class OrderStatus(BaseModel):
     status: Literal["processing", "packed", "shipped", "delivered", "cancelled"]
 
 
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorDetail
+
+
+ERROR_RESPONSES = {status: {"model": ErrorResponse} for status in (401, 404, 422, 503)}
+
+
 bearer = HTTPBearer(auto_error=False)
 ProductId = Annotated[str, ApiPath(pattern=r"^p_[0-9]{3}$", max_length=5)]
 OrderId = Annotated[str, ApiPath(pattern=r"^o_[0-9]{3}$", max_length=5)]
@@ -138,7 +150,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "/v1/products/{product_id}/stock",
         response_model=Stock,
         operation_id="get_stock",
-        responses={401: {}, 404: {}, 422: {}, 503: {}},
+        responses=ERROR_RESPONSES,
     )
     def stock(product_id: ProductId, caller: Caller):
         with closing(connect(config.database)) as db:
@@ -155,7 +167,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "/v1/orders/{order_id}/status",
         response_model=OrderStatus,
         operation_id="get_order_status",
-        responses={401: {}, 403: {}, 404: {}, 422: {}, 503: {}},
+        responses={**ERROR_RESPONSES, 403: {"model": ErrorResponse}},
     )
     def order_status(order_id: OrderId, caller: Caller):
         if caller.customer_id is None:
