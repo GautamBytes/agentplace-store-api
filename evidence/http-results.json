@@ -1,0 +1,146 @@
+{
+  "recorded_at": "2026-12-06T14:50:33.330277+00:00",
+  "surface": "real Uvicorn HTTP server on loopback, temporary SQLite database",
+  "agent_testing": "Not covered by this HTTP check. See separate Luna evidence.",
+  "passed": true,
+  "cases": [
+    {
+      "case": "in_stock",
+      "method": "GET",
+      "path": "/v1/products/p_001/stock",
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "product_id": "p_001",
+        "name": "Canvas tote",
+        "stock": 12,
+        "available": true
+      },
+      "passed": true
+    },
+    {
+      "case": "out_of_stock",
+      "method": "GET",
+      "path": "/v1/products/p_002/stock",
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "product_id": "p_002",
+        "name": "Steel bottle",
+        "stock": 0,
+        "available": false
+      },
+      "passed": true
+    },
+    {
+      "case": "owned_order",
+      "method": "GET",
+      "path": "/v1/orders/o_003/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "response": {
+        "order_id": "o_003",
+        "status": "shipped"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_product",
+      "method": "GET",
+      "path": "/v1/products/p_999/stock",
+      "expected_status": 404,
+      "actual_status": 404,
+      "response": {
+        "error": {
+          "code": "product_not_found",
+          "message": "Product not found."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_order",
+      "method": "GET",
+      "path": "/v1/orders/o_999/status",
+      "expected_status": 404,
+      "actual_status": 404,
+      "response": {
+        "error": {
+          "code": "order_not_found",
+          "message": "Order not found."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_id",
+      "method": "GET",
+      "path": "/v1/products/not-an-id/stock",
+      "expected_status": 422,
+      "actual_status": 422,
+      "response": {
+        "error": {
+          "code": "invalid_id",
+          "message": "Use p_ followed by three digits for products, or o_ and three digits for orders."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_token",
+      "method": "GET",
+      "path": "/v1/products/p_001/stock",
+      "expected_status": 401,
+      "actual_status": 401,
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "A valid Bearer token is required."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_token",
+      "method": "GET",
+      "path": "/v1/products/p_001/stock",
+      "expected_status": 401,
+      "actual_status": 401,
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "A valid Bearer token is required."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "forbidden_scope",
+      "method": "GET",
+      "path": "/v1/orders/o_001/status",
+      "expected_status": 403,
+      "actual_status": 403,
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "This credential cannot read orders."
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "another_customer",
+      "method": "GET",
+      "path": "/v1/orders/o_006/status",
+      "expected_status": 404,
+      "actual_status": 404,
+      "response": {
+        "error": {
+          "code": "order_not_found",
+          "message": "Order not found."
+        }
+      },
+      "passed": true
+    }
+  ]
+}
